@@ -1,38 +1,101 @@
-function CommunityContactForm(){
-    return(
-        <section>
-            <h2>Contact the Community Team</h2>
-            <p>
-                Use this form to get in touch with our organization. We usually respond within a few days.
-            </p>
+import { useState } from 'react';
 
-            <form>
-                <div>
-                    <label htmlFor="name">Name:</label>
-                    <input type="text" id="name" placeholder="your full name" required />
-                </div>
+type FormState = {
+    name: string;
+    email: string;
+    message: string;
+};
 
-                <br/>
+const initialState: FormState = {
+    name: '',
+    email: '',
+    message: ''
+};
 
-                <div>
-                    <label htmlFor="email">Email:</label>
-                    <input type="email" id="email" placeholder="you@example.org" required />
-                </div>
+function CommunityContactForm() {
+    const [form, setForm] = useState<FormState>(initialState);
+    const [status, setStatus] = useState<'idle' | 'success'>('idle');
 
-                <br/>
+    function handleChange(
+        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) {
+        const { name, value } = e.target;
+        setForm((prev) => ({
+            ...prev,
+            [name]: value
+        }));
+    }
 
-                <div>
-                    <label htmlFor="message">Message:</label>
-                    <textarea id="message" placeholder="How can we help you?" required />
-                </div>
+        function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+            e.preventDefault();
+            setStatus('success');
+            setForm(initialState);
+        }
 
-                <br/>
-                
-                <button type="submit">Send Message</button>
 
-            </form>
-        </section>
-    );
-}
+        return (
+            <section>
+                <h2>Contact the Community Team</h2>
+                <p>
+                    Use this form to get in touch with our organization. We usually respond within a few days.
+                </p>
 
-export default CommunityContactForm;
+                {status === 'success' && (
+                    <p role='status'>
+                        ✅ Thanks! We received your message and will get back to you soon.
+                    </p>
+                )}
+
+                <form onSubmit={handleSubmit}>
+                    <div>
+                        <label htmlFor="name">Name:</label>
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            placeholder="your full name"
+                            value={form.name}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+
+                    <br />
+
+                    <div>
+                        <label htmlFor="email">Email</label>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="you@example.org"
+                            value={form.email}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+
+                    <br />
+
+                    <div>
+                        <label htmlFor="message">Message</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="How can we help you?"
+                            value={form.message}
+                            onChange={handleChange}
+                            required
+                            rows={5}
+                        />
+                    </div>
+
+                    <br />
+
+                    <button type="submit">Send Message</button>
+                </form>
+            </section>
+        );
+    }
+
+    export default CommunityContactForm;
