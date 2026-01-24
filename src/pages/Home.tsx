@@ -1,10 +1,12 @@
+import CommunityContactForm from "../components/CommunityContactForm";
+
 function Home() {
-    return (
-        <main>
-            <h1>Community Front-End Project</h1>
-            <p>This project is built for community and non-profit use cases.</p>
-        </main>
-    );
+  return (
+    <main style={{ padding: 24 }}>
+      <h1>Community Contact</h1>
+      <CommunityContactForm />
+    </main>
+  );
 }
 
 export default Home;

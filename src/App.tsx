@@ -1,6 +1,6 @@
-import Header from './components/Header'
-import Home from './pages/Home'
-import './styles/globals.css'
+import Header from "./components/Header";
+import Home from "./pages/Home";
+import "./styles/globals.css";
 
 function App() {
   return (
@@ -8,7 +8,7 @@ function App() {
       <Header />
       <Home />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
