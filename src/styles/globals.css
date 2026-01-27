@@ -1,0 +1,64 @@
+.container {
+    padding: 24px;
+  }
+  
+  .card {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+  }
+  
+  form {
+    margin-top: 16px;
+  }
+  
+  .field {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px;
+    align-items: start;
+    margin-bottom: 14px;
+  }
+  
+  label {
+    padding-top: 10px;
+    font-weight: 600;
+  }
+  
+  input,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    font: inherit;
+  }
+  
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+  
+  button[type="submit"] {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #111;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  button[type="submit"]:hover {
+    opacity: 0.9;
+  }
+  
+  .success {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border: 1px solid #b7e1c1;
+    border-radius: 10px;
+  }
+  

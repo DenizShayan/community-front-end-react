@@ -26,28 +26,29 @@ function CommunityContactForm() {
         }));
     }
 
-        function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-            e.preventDefault();
-            setStatus('success');
-            setForm(initialState);
-        }
+    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        setStatus('success');
+        setForm(initialState);
+    }
 
 
-        return (
-            <section>
+    return (
+        <section className="container">
+            <div className='card'>
                 <h2>Contact the Community Team</h2>
                 <p>
                     Use this form to get in touch with our organization. We usually respond within a few days.
                 </p>
 
                 {status === 'success' && (
-                    <p role='status'>
+                    <p className="success" role='status'>
                         ✅ Thanks! We received your message and will get back to you soon.
                     </p>
                 )}
 
                 <form onSubmit={handleSubmit}>
-                    <div>
+                    <div className="field">
                         <label htmlFor="name">Name:</label>
                         <input
                             id="name"
@@ -60,9 +61,7 @@ function CommunityContactForm() {
                         />
                     </div>
 
-                    <br />
-
-                    <div>
+                    <div className="field">
                         <label htmlFor="email">Email</label>
                         <input
                             id="email"
@@ -75,9 +74,7 @@ function CommunityContactForm() {
                         />
                     </div>
 
-                    <br />
-
-                    <div>
+                    <div className="field">
                         <label htmlFor="message">Message</label>
                         <textarea
                             id="message"
@@ -90,12 +87,11 @@ function CommunityContactForm() {
                         />
                     </div>
 
-                    <br />
-
                     <button type="submit">Send Message</button>
                 </form>
-            </section>
-        );
-    }
+            </div>
+        </section>
+    );
+}
 
-    export default CommunityContactForm;
+export default CommunityContactForm;
